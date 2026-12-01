@@ -8,7 +8,7 @@ int main ()
     char Arr[50] = {'\0'};
 
     printf("Enter a String\n");
-    scanf("%[^'\n]s",Arr);
+    scanf("%[^'\n']s",Arr);
 
     printf("Enter String is : %s \n",Arr);
 
