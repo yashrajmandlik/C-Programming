@@ -1,9 +1,9 @@
 #include<stdio.h>
 #include<stdlib.h>
 
-int Sum (int iNo)
+int Max (int iNo)
 {
-    static int iCnt = 0,iComp = 0,i = 0;
+    static int iComp = 0,i = 0;
 
     if (iNo != 0)
     {
@@ -13,7 +13,7 @@ int Sum (int iNo)
             i = iComp;
         }
         iNo = iNo / 10;
-        Sum(iNo);
+        Max(iNo);
     }
 
     return i;
@@ -26,7 +26,7 @@ int main()
     printf("Enter the number : \n");
     scanf("%d",&iValue);
 
-    iRet = Sum(iValue);
+    iRet = Max(iValue);
 
     printf("The sum of all digits is : %d\n",iRet);
 
