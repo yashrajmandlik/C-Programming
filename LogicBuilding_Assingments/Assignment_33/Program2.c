@@ -5,7 +5,7 @@ void Display(int iNo)
 {
     static int iCnt = 1;
 
-    if (iCnt < 6)
+    if (iCnt < iNo)
     {
         printf("%d\t",iCnt);
         iCnt++;
