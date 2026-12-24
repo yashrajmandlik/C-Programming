@@ -30,10 +30,10 @@ void InsertFirst(PPNODE head, int iNo)
     }
 }
 
-int FirstOccurence(PPNODE head,int iNo)
+int LastOccurence(PPNODE head,int iNo)
 {
     PNODE temp = NULL;
-    int iCount = 0,iSize = 0;
+    int iCount = 0,iSize = 0,iResult = 0;
 
     if (*head == NULL)
     {
@@ -42,13 +42,14 @@ int FirstOccurence(PPNODE head,int iNo)
 
     temp = *head;
 
-    iCount = 1;
+    iCount = 0;
     while (temp != NULL)
     {
         if (temp -> data == iNo)
         {
             temp = temp->next;
-            break;
+            iCount++;
+            iResult = iCount;
         }
         else if( temp -> next == NULL)
         {
@@ -62,7 +63,7 @@ int FirstOccurence(PPNODE head,int iNo)
         }
     }
 
-    return iCount;
+    return iResult;
 }
 
 void Display(PNODE head)
@@ -99,6 +100,9 @@ int main()
     printf("Enter element of which u need positio : \n");
     scanf("%d",&iValue);
 
+    InsertFirst(&first,10);
+    InsertFirst(&first,40);
+    InsertFirst(&first,30);
     InsertFirst(&first,50);
     InsertFirst(&first,40);
     InsertFirst(&first,30);
@@ -107,7 +111,7 @@ int main()
 
     Display(first);
 
-    iRet = FirstOccurence(&first,iValue);
+    iRet = LastOccurence(&first,iValue);
 
     if (iRet == 0)
     {
